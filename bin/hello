@@ -1,0 +1,16 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+$LOAD_PATH.unshift(File.expand_path('../lib', __dir__))
+
+require "tutorial/greeter"
+require "optparse"
+
+options = { name: nil }
+
+OptionParser.new do |opts|
+  opts.banner = "Usage: hello [options]"
+  opts.on("--name NAME", "Who to greet") { |v| options[:name] = v }
+end.parse!
+
+puts Tutorial::Greeter.hello(options[:name])
