@@ -1,22 +1,23 @@
 # frozen_string_literal: true
-require "rake"
-require "rake/clean"
 
-CLEAN.include("pkg")
+require 'rake'
+require 'rake/clean'
 
-desc "Run specs"
+CLEAN.include('pkg')
+
+desc 'Run specs'
 task :spec do
-  sh "bundle exec rspec"
+  sh 'bundle exec rspec'
 end
 
-desc "Lint with RuboCop"
+desc 'Lint with RuboCop'
 task :lint do
-  sh "bundle exec rubocop"
+  sh 'bundle exec rubocop'
 end
 
-desc "Build gem (dummy)"
+desc 'Build gem (dummy)'
 task :build do
   sh "mkdir -p pkg && echo 'build artifacts go here' > pkg/README.txt"
 end
 
-task default: [:lint, :spec]
+task default: %i[lint spec]
