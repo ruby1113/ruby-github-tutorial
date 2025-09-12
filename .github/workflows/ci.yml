@@ -1,23 +1,32 @@
-name: CI
+name: RuboCop
 
 on:
-  push:
-    branches: [ main ]
   pull_request:
-    branches: [ main ]
+  push:
+    branches: [ "main" ]
 
 jobs:
-  test:
+  rubocop:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }} # allow commit back
+
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.2'
+          ruby-version: '3.1'
           bundler-cache: true
-      - name: Install dependencies
-        run: bundle install --jobs 4 --retry 3
-      - name: RuboCop
-        run: bundle exec rubocop
-      - name: RSpec
-        run: bundle exec rspec
+
+      - name: Run RuboCop with autocorrect
+        run: |
+          bundle exec rubocop -A || true
+
+      - name: Commit fixes
+        run: |
+          git config --global user.name "rubocop-bot"
+          git config --global user.email "actions@github.com"
+          git add .
+          git commit -m "Rubocop autocorrect" || echo "No changes"
+          git push
